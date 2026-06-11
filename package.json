@@ -1,0 +1,27 @@
+{
+  "name": "ama-messenger",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/keep-alive.mjs --dev",
+    "serve": "npm run build:once && node scripts/keep-alive.mjs",
+    "build:once": "npm run build:client && npm run build --prefix server",
+    "daemon": "npm run build:once && npx pm2 start ecosystem.config.cjs",
+    "daemon:stop": "npx pm2 stop ama-messenger",
+    "daemon:logs": "npx pm2 logs ama-messenger",
+    "daemon:status": "npx pm2 status",
+    "dev:hot": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm run build:client && npm run build --prefix server",
+    "build:client": "npm run build --prefix client",
+    "start": "npm run serve",
+    "db:push": "npm run db:push --prefix server",
+    "db:studio": "npm run db:studio --prefix server",
+    "setup": "npm install && npm install --prefix server && npm install --prefix client && npm run db:push"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "pm2": "^6.0.8"
+  }
+}
